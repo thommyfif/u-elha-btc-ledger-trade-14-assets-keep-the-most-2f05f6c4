@@ -89,6 +89,35 @@ generalises to the unseen final window instead of overfitting one rally.
 The final window (2026-12-11 to 2026-12-14) is future data; nothing here
 was fitted to it.
 
+## Trade by trade (practice window)
+
+All seven filled trades are in RAY — its fast/slow gap fires first of the
+three assets, and it stays the strongest through the window:
+
+| step | side | fill price (pBTC) | result |
+| --- | --- | --- | --- |
+| 47 → 48 | buy 100% | 22,300,891 | opens the first position |
+| 87 → 88 | sell 100% | 22,197,281 | ~−0.5% + fee: range whipsaw #1 |
+| 88 → 89 | sell dust | 22,137,434 | remainder of a few thousand units, 0 BTC |
+| 118 → 119 | buy 100% | 22,559,412 | re-enters |
+| 162 → 163 | sell 100% | 22,648,756 | ~flat + fee: range whipsaw #2 |
+| 170 → 171 | sell dust | 22,636,687 | remainder, 0 BTC |
+| 229 → 230 | buy 100% | 22,610,861 | rides the rally to the close at 24,818,738 |
+
+The two whipsaws cost ~1% each; the rally trade gains ~+9.8% on the
+position. A plain fast/slow cross with no minimum hold makes 9–15 trades
+on this window and scores 0.90–0.94 — the hold is what saves the rally.
+
+A sell of 100% can leave a dust remainder (a few thousand units, worth
+~0.0001 BTC) because the ledger floors quantities twice; the bot sells
+the dust on the asset's next line for 0 BTC. It is left as is: the
+remainder is worthless and special-casing it would risk re-entering on
+the same line.
+
+The 5% equity guard never fired on the practice window, the reversed
+window, or the flat window — it is a catastrophe brake, not a trading
+signal.
+
 ## Limits
 
 - One trade per asset per step; a rotation out of one asset and into

@@ -25,6 +25,18 @@ See [STRATEGY.md](STRATEGY.md) for the full reasoning, the antialgorithm move aw
 
 Holding 1 BTC scores 1.0000, so the margin over holding is +0.0406.
 
+Local grader (`grade-local --driver process`, commit `5ddf5f3`):
+
+```text
+score     1040581101657 pBTC
+final BTC 1077277740611 pBTC, worst drawdown 34064 millionths
+trading   7 trades (ETH 0, SOL 0, RAY 7), 0 of 864 decisions rejected
+L1 regrade reproduced byte for byte
+```
+
+Two runs of the bot over the practice window give byte-identical action
+logs (deterministic: no network, clock or randomness).
+
 ## Run it
 
 ```sh

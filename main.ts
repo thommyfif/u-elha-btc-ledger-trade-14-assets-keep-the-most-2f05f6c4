@@ -113,10 +113,10 @@ function settle(a: Asset, open: bigint, step: number): void {
 }
 
 // Mirror the ledger's acceptance checks and record the order, so the bot's
-// own books track the ledger exactly. Orders decided on the last step can
-// never fill, so they are not recorded (and not emitted either).
+// own books track the ledger exactly. (Orders on the last step are never
+// emitted — answer() returns hold there — so no last-step guard is needed
+// here.)
 function record(a: Asset, action: string, pct: number, step: number, e: bigint): void {
-  if (step >= TOTAL_STEPS - 1) return;
   const want = (e * BigInt(pct)) / 100n;
   if (action === "buy") {
     let waiting = 0n;
@@ -226,6 +226,12 @@ function answer(line: string): string {
   }
   return act;
 }
+
+// Note on dust: a sell of 100% can leave a few-thousand-unit remainder
+// behind (flooring in the ledger's quantity math). The bot then sells that
+// remainder on the asset's next line for 0 BTC. That is harmless — the
+// remainder is worth ~0.0001 BTC — and it keeps the bot's books exact, so
+// it is left as is rather than special-cased.
 
 const rl = readline.createInterface({ input: process.stdin, crlfDelay: Infinity });
 rl.on("line", (line: string) => {
